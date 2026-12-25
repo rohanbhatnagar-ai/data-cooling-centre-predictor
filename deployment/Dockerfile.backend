@@ -1,0 +1,14 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+COPY requirements.txt ./requirements.txt
+RUN python -m pip install --upgrade pip && pip install --no-cache-dir -r requirements.txt
+COPY backend ./backend
+COPY ml ./ml
+COPY mqtt ./mqtt
+COPY mlops ./mlops
+COPY alerts ./alerts
+COPY monitoring ./monitoring
+
+EXPOSE 8000
+CMD ["uvicorn", "backend.app.main:app", "--host", "0.0.0.0", "--port", "8000"]
